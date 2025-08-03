@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Children's Learning Page 🌟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            background: white;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            min-width: max-content;
+        }
+
+        .nav-tab {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .content {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .alphabet-grid, .number-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .alphabet-card, .number-card {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .alphabet-card:hover, .number-card:hover {
+            transform: scale(1.05);
+        }
+
+        .letter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .word {
+            font-size: 1.2rem;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        .language-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lang-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: #ff6b6b;
+        }
+
+        .barakhadi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .barakhadi-cell {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .math-controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .control-group select, .control-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .custom-calc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .calc-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .calc-input input {
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .calc-input select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        .multiplication-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .table-card {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .table-card h3 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .table-row {
+            padding: 8px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .math-subsection {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .math-subsection.active {
+            display: block;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .alphabet-grid, .number-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            
+            .calc-input {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .calc-input input, .calc-input select {
+                width: 100%;
+            }
+
+
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌟 Children's Learning Page 🌟</h1>
+        <p>Learn with Fun - Letters, Numbers, Colors and Shapes!</p>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('alphabets')">Alphabets (A-Z)</button>
+            <button class="nav-tab" onclick="showSection('numbers')">Numbers (1-100)</button>
+            <button class="nav-tab" onclick="showSection('barakhadi')">Barakhadi Chart</button>
+            <button class="nav-tab" onclick="showSection('multiplication')">Multiplication Table</button>
+            <button class="nav-tab" onclick="showSection('math')">🧮 Math Practice</button>
+
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Alphabets Section -->
+        <div id="alphabets" class="section active">
+            <h2>🔤 Learn Alphabets</h2>
+            <div class="language-tabs">
+                <button class="lang-btn active" onclick="showAlphabets('english')">English</button>
+                <button class="lang-btn" onclick="showAlphabets('hindi')">Hindi</button>
+                <button class="lang-btn" onclick="showAlphabets('gujarati')">Gujarati</button>
+            </div>
+            <div id="alphabets-content"></div>
+        </div>
+
+        <!-- Numbers Section -->
+        <div id="numbers" class="section">
+            <h2>🔢 Learn Numbers (1-1000)</h2>
+            <div class="language-tabs">
+                <button class="lang-btn active" onclick="showNumbers('english')">English</button>
+                <button class="lang-btn" onclick="showNumbers('hindi')">Hindi</button>
+                <button class="lang-btn" onclick="showNumbers('gujarati')">Gujarati</button>
+            </div>
+            <div class="language-tabs" style="margin-top: 10px;">
+                <button class="lang-btn active" onclick="showNumberRange(1, 100)">1-100</button>
+                <button class="lang-btn" onclick="showNumberRange(101, 200)">101-200</button>
+                <button class="lang-btn" onclick="showNumberRange(201, 300)">201-300</button>
+                <button class="lang-btn" onclick="showNumberRange(301, 400)">301-400</button>
+                <button class="lang-btn" onclick="showNumberRange(401, 500)">401-500</button>
+                <button class="lang-btn" onclick="showNumberRange(501, 600)">501-600</button>
+                <button class="lang-btn" onclick="showNumberRange(601, 700)">601-700</button>
+                <button class="lang-btn" onclick="showNumberRange(701, 800)">701-800</button>
+                <button class="lang-btn" onclick="showNumberRange(801, 900)">801-900</button>
+                <button class="lang-btn" onclick="showNumberRange(901, 1000)">901-1000</button>
+            </div>
+            <div id="numbers-content"></div>
+        </div>
+
+        <!-- Barakhadi Section -->
+        <div id="barakhadi" class="section">
+            <h2>📝 Barakhadi Chart</h2>
+            <div id="barakhadi-content"></div>
+        </div>
+
+        <!-- Multiplication Table Section -->
+        <div id="multiplication" class="section">
+            <h2>✖️ Multiplication Tables</h2>
+            <div id="multiplication-content"></div>
+        </div>
+
+        <!-- Math Practice Section -->
+        <div id="math" class="section">
+            <h2>🧮 Math Practice</h2>
+            
+            <!-- Math Navigation Tabs -->
+            <div class="language-tabs">
+                <button class="lang-btn active" onclick="showMathSection('addition')">➕ Addition</button>
+                <button class="lang-btn" onclick="showMathSection('subtraction')">➖ Subtraction</button>
+                <button class="lang-btn" onclick="showMathSection('division')">➗ Division</button>
+                <button class="lang-btn" onclick="showMathSection('calculator')">🧮 Calculator</button>
+            </div>
+
+            <!-- Addition Section -->
+            <div id="math-addition" class="math-subsection active">
+                <h3 style="color: #667eea; margin-bottom: 15px; text-align: center;">➕ Addition Practice</h3>
+                <div class="math-controls">
+                    <div class="control-group">
+                        <label>Number of Digits:</label>
+                        <select id="addition-digits">
+                            <option value="1">Single Digit (1-9)</option>
+                            <option value="2">Double Digit (10-99)</option>
+                            <option value="3">Triple Digit (100-999)</option>
+                            <option value="4">Four Digit (1000-9999)</option>
+                        </select>
+                    </div>
+                    <button class="generate-btn" onclick="generateProblems('addition')">Generate Problems</button>
+                </div>
+                <div id="addition-problems"></div>
+            </div>
+
+            <!-- Subtraction Section -->
+            <div id="math-subtraction" class="math-subsection">
+                <h3 style="color: #667eea; margin-bottom: 15px; text-align: center;">➖ Subtraction Practice</h3>
+                <div class="math-controls">
+                    <div class="control-group">
+                        <label>Number of Digits:</label>
+                        <select id="subtraction-digits">
+                            <option value="1">Single Digit (1-9)</option>
+                            <option value="2">Double Digit (10-99)</option>
+                            <option value="3">Triple Digit (100-999)</option>
+                            <option value="4">Four Digit (1000-9999)</option>
+                        </select>
+                    </div>
+                    <button class="generate-btn" onclick="generateProblems('subtraction')">Generate Problems</button>
+                </div>
+                <div id="subtraction-problems"></div>
+            </div>
+
+            <!-- Division Section -->
+            <div id="math-division" class="math-subsection">
+                <h3 style="color: #667eea; margin-bottom: 15px; text-align: center;">➗ Division Practice</h3>
+                <div class="math-controls">
+                    <div class="control-group">
+                        <label>Number of Digits:</label>
+                        <select id="division-digits">
+                            <option value="1">Single Digit (1-9)</option>
+                            <option value="2">Double Digit (10-99)</option>
+                            <option value="3">Triple Digit (100-999)</option>
+                            <option value="4">Four Digit (1000-9999)</option>
+                        </select>
+                    </div>
+                    <button class="generate-btn" onclick="generateProblems('division')">Generate Problems</button>
+                </div>
+                <div id="division-problems"></div>
+            </div>
+
+            <!-- Custom Calculator Section -->
+            <div id="math-calculator" class="math-subsection">
+                <h3 style="color: #667eea; margin-bottom: 15px; text-align: center;">🧮 Custom Calculator</h3>
+                <div class="custom-calc">
+                    <div class="calc-input">
+                        <input type="number" id="num1" placeholder="First Number">
+                        <select id="operation">
+                            <option value="+">Addition (+)</option>
+                            <option value="-">Subtraction (-)</option>
+                            <option value="*">Multiplication (×)</option>
+                            <option value="/">Division (÷)</option>
+                        </select>
+                        <input type="number" id="num2" placeholder="Second Number">
+                        <button class="generate-btn" onclick="calculate()">Calculate</button>
+                    </div>
+                    <div id="calc-result" class="calc-result" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Alphabet data
+        const alphabetData = {
+            english: [
+                {letter: 'A', word: 'Apple', emoji: '🍎'},
+                {letter: 'B', word: 'Ball', emoji: '⚽'},
+                {letter: 'C', word: 'Cat', emoji: '🐱'},
+                {letter: 'D', word: 'Dog', emoji: '🐶'},
+                {letter: 'E', word: 'Elephant', emoji: '🐘'},
+                {letter: 'F', word: 'Fish', emoji: '🐟'},
+                {letter: 'G', word: 'Grapes', emoji: '🍇'},
+                {letter: 'H', word: 'House', emoji: '🏠'},
+                {letter: 'I', word: 'Ice cream', emoji: '🍦'},
+                {letter: 'J', word: 'Juice', emoji: '🧃'},
+                {letter: 'K', word: 'Kite', emoji: '🪁'},
+                {letter: 'L', word: 'Lion', emoji: '🦁'},
+                {letter: 'M', word: 'Monkey', emoji: '🐵'},
+                {letter: 'N', word: 'Nest', emoji: '🪺'},
+                {letter: 'O', word: 'Orange', emoji: '🍊'},
+                {letter: 'P', word: 'Parrot', emoji: '🦜'},
+                {letter: 'Q', word: 'Queen', emoji: '👸'},
+                {letter: 'R', word: 'Rabbit', emoji: '🐰'},
+                {letter: 'S', word: 'Sun', emoji: '☀️'},
+                {letter: 'T', word: 'Tiger', emoji: '🐅'},
+                {letter: 'U', word: 'Umbrella', emoji: '☂️'},
+                {letter: 'V', word: 'Van', emoji: '🚐'},
+                {letter: 'W', word: 'Watch', emoji: '⌚'},
+                {letter: 'X', word: 'Xylophone', emoji: '🎵'},
+                {letter: 'Y', word: 'Yak', emoji: '🐂'},
+                {letter: 'Z', word: 'Zebra', emoji: '🦓'}
+            ],
+            hindi: [
+                {letter: 'अ', word: 'अनार', emoji: '🍎'},
+                {letter: 'आ', word: 'आम', emoji: '🥭'},
+                {letter: 'इ', word: 'इमली', emoji: '🌿'},
+                {letter: 'ई', word: 'ईख', emoji: '🌾'},
+                {letter: 'उ', word: 'उल्लू', emoji: '🦉'},
+                {letter: 'ऊ', word: 'ऊंट', emoji: '🐪'},
+                {letter: 'ए', word: 'एक', emoji: '1️⃣'},
+                {letter: 'ऐ', word: 'ऐनक', emoji: '👓'},
+                {letter: 'ओ', word: 'ओखली', emoji: '🥣'},
+                {letter: 'औ', word: 'औरत', emoji: '👩'},
+                {letter: 'क', word: 'कमल', emoji: '🪷'},
+                {letter: 'ख', word: 'खरगोश', emoji: '🐰'},
+                {letter: 'ग', word: 'गाय', emoji: '🐄'},
+                {letter: 'घ', word: 'घर', emoji: '🏠'},
+                {letter: 'च', word: 'चांद', emoji: '🌙'},
+                {letter: 'छ', word: 'छतरी', emoji: '☂️'},
+                {letter: 'ज', word: 'जहाज', emoji: '✈️'},
+                {letter: 'झ', word: 'झंडा', emoji: '🚩'},
+                {letter: 'ट', word: 'टमाटर', emoji: '🍅'},
+                {letter: 'ठ', word: 'ठठेरा', emoji: '🔨'},
+                {letter: 'ड', word: 'डमरू', emoji: '🥁'},
+                {letter: 'ढ', word: 'ढोल', emoji: '🥁'},
+                {letter: 'त', word: 'तोता', emoji: '🦜'},
+                {letter: 'थ', word: 'थाली', emoji: '🍽️'},
+                {letter: 'द', word: 'दीया', emoji: '🪔'},
+                {letter: 'ध', word: 'धनुष', emoji: '🏹'},
+                {letter: 'न', word: 'नाव', emoji: '⛵'},
+                {letter: 'प', word: 'पतंग', emoji: '🪁'},
+                {letter: 'फ', word: 'फल', emoji: '🍎'},
+                {letter: 'ब', word: 'बकरी', emoji: '🐐'},
+                {letter: 'भ', word: 'भालू', emoji: '🐻'},
+                {letter: 'म', word: 'मछली', emoji: '🐟'},
+                {letter: 'य', word: 'यज्ञ', emoji: '🔥'},
+                {letter: 'र', word: 'रथ', emoji: '🛺'},
+                {letter: 'ल', word: 'लड्डू', emoji: '🍬'},
+                {letter: 'व', word: 'वन', emoji: '🌳'},
+                {letter: 'श', word: 'शेर', emoji: '🦁'},
+                {letter: 'ष', word: 'षट्कोण', emoji: '⭐'},
+                {letter: 'स', word: 'सूरज', emoji: '☀️'},
+                {letter: 'ह', word: 'हाथी', emoji: '🐘'},
+                {letter: 'ळ', word: 'ळाडू', emoji: '🍬'}
+            ],
+            gujarati: [
+                {letter: 'અ', word: 'અનાર', emoji: '🍎'},
+                {letter: 'આ', word: 'આમ', emoji: '🥭'},
+                {letter: 'ઇ', word: 'ઇંદ્ર', emoji: '⚡'},
+                {letter: 'ઈ', word: 'ઈખ', emoji: '🌾'},
+                {letter: 'ઉ', word: 'ઉલ્લુ', emoji: '🦉'},
+                {letter: 'ઊ', word: 'ઊંટ', emoji: '🐪'},
+                {letter: 'એ', word: 'એક', emoji: '1️⃣'},
+                {letter: 'ઐ', word: 'ઐનક', emoji: '👓'},
+                {letter: 'ઓ', word: 'ઓખલી', emoji: '🥣'},
+                {letter: 'ઔ', word: 'ઔરત', emoji: '👩'},
+                {letter: 'ક', word: 'કમળ', emoji: '🪷'},
+                {letter: 'ખ', word: 'ખરગોશ', emoji: '🐰'},
+                {letter: 'ગ', word: 'ગાય', emoji: '🐄'},
+                {letter: 'ઘ', word: 'ઘર', emoji: '🏠'},
+                {letter: 'ચ', word: 'ચાંદ', emoji: '🌙'},
+                {letter: 'છ', word: 'છત્રી', emoji: '☂️'},
+                {letter: 'જ', word: 'જહાજ', emoji: '✈️'},
+                {letter: 'ઝ', word: 'ઝંડો', emoji: '🚩'},
+                {letter: 'ટ', word: 'ટમેટા', emoji: '🍅'},
+                {letter: 'ઠ', word: 'ઠઠેરો', emoji: '🔨'},
+                {letter: 'ડ', word: 'ડમરુ', emoji: '🥁'},
+                {letter: 'ઢ', word: 'ઢોલ', emoji: '🥁'},
+                {letter: 'ત', word: 'તોતો', emoji: '🦜'},
+                {letter: 'થ', word: 'થાળી', emoji: '🍽️'},
+                {letter: 'દ', word: 'દીવો', emoji: '🪔'},
+                {letter: 'ધ', word: 'ધનુષ', emoji: '🏹'},
+                {letter: 'ન', word: 'નાવ', emoji: '⛵'},
+                {letter: 'પ', word: 'પતંગ', emoji: '🪁'},
+                {letter: 'ફ', word: 'ફળ', emoji: '🍎'},
+                {letter: 'બ', word: 'બકરી', emoji: '🐐'},
+                {letter: 'ભ', word: 'ભાલુ', emoji: '🐻'},
+                {letter: 'મ', word: 'માછલી', emoji: '🐟'},
+                {letter: 'ય', word: 'યજ્ઞ', emoji: '🔥'},
+                {letter: 'ર', word: 'રથ', emoji: '🛺'},
+                {letter: 'લ', word: 'લાડુ', emoji: '🍬'},
+                {letter: 'વ', word: 'વન', emoji: '🌳'},
+                {letter: 'શ', word: 'શેર', emoji: '🦁'},
+                {letter: 'ષ', word: 'ષટકોણ', emoji: '⭐'},
+                {letter: 'સ', word: 'સૂરજ', emoji: '☀️'},
+                {letter: 'હ', word: 'હાથી', emoji: '🐘'}
+            ]
+        };
+
+        // Number words up to 1000
+        const numberWords = {
+            english: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty', 'Thirty-one', 'Thirty-two', 'Thirty-three', 'Thirty-four', 'Thirty-five', 'Thirty-six', 'Thirty-seven', 'Thirty-eight', 'Thirty-nine', 'Forty', 'Forty-one', 'Forty-two', 'Forty-three', 'Forty-four', 'Forty-five', 'Forty-six', 'Forty-seven', 'Forty-eight', 'Forty-nine', 'Fifty', 'Fifty-one', 'Fifty-two', 'Fifty-three', 'Fifty-four', 'Fifty-five', 'Fifty-six', 'Fifty-seven', 'Fifty-eight', 'Fifty-nine', 'Sixty', 'Sixty-one', 'Sixty-two', 'Sixty-three', 'Sixty-four', 'Sixty-five', 'Sixty-six', 'Sixty-seven', 'Sixty-eight', 'Sixty-nine', 'Seventy', 'Seventy-one', 'Seventy-two', 'Seventy-three', 'Seventy-four', 'Seventy-five', 'Seventy-six', 'Seventy-seven', 'Seventy-eight', 'Seventy-nine', 'Eighty', 'Eighty-one', 'Eighty-two', 'Eighty-three', 'Eighty-four', 'Eighty-five', 'Eighty-six', 'Eighty-seven', 'Eighty-eight', 'Eighty-nine', 'Ninety', 'Ninety-one', 'Ninety-two', 'Ninety-three', 'Ninety-four', 'Ninety-five', 'Ninety-six', 'Ninety-seven', 'Ninety-eight', 'Ninety-nine', 'One Hundred'],
+            hindi: ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पांच', 'छह', 'सात', 'आठ', 'नौ', 'दस', 'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस', 'इक्कीस', 'बाईस', 'तेईस', 'चौबीस', 'पच्चीस', 'छब्बीस', 'सत्ताईस', 'अट्ठाईस', 'उनतीस', 'तीस', 'इकतीस', 'बत्तीस', 'तैंतीस', 'चौंतीस', 'पैंतीस', 'छत्तीस', 'सैंतीस', 'अड़तीस', 'उनतालीस', 'चालीस', 'इकतालीस', 'बयालीस', 'तैंतालीस', 'चवालीस', 'पैंतालीस', 'छियालीस', 'सैंतालीस', 'अड़तालीस', 'उनचास', 'पचास', 'इक्यावन', 'बावन', 'तिरपन', 'चौवन', 'पचपन', 'छप्पन', 'सत्तावन', 'अट्ठावन', 'उनसठ', 'साठ', 'इकसठ', 'बासठ', 'तिरसठ', 'चौंसठ', 'पैंसठ', 'छियासठ', 'सड़सठ', 'अड़सठ', 'उनहत्तर', 'सत्तर', 'इकहत्तर', 'बहत्तर', 'तिहत्तर', 'चौहत्तर', 'पचहत्तर', 'छिहत्तर', 'सतहत्तर', 'अठहत्तर', 'उन्यासी', 'अस्सी', 'इक्यासी', 'बयासी', 'तिरासी', 'चौरासी', 'पचासी', 'छियासी', 'सत्तासी', 'अट्ठासी', 'नवासी', 'नब्बे', 'इक्यानवे', 'बानवे', 'तिरानवे', 'चौरानवे', 'पचानवे', 'छियानवे', 'सत्तानवे', 'अट्ठानवे', 'निन्यानवे', 'सौ'],
+            gujarati: ['શૂન્ય', 'એક', 'બે', 'ત્રણ', 'ચાર', 'પાંચ', 'છ', 'સાત', 'આઠ', 'નવ', 'દસ', 'અગિયાર', 'બાર', 'તેર', 'ચૌદ', 'પંદર', 'સોળ', 'સત્તર', 'અઢાર', 'ઓગણીસ', 'વીસ', 'એકવીસ', 'બાવીસ', 'ત્રેવીસ', 'ચોવીસ', 'પચીસ', 'છવીસ', 'સત્તાવીસ', 'અઠ્ઠાવીસ', 'ઓગણત્રીસ', 'ત્રીસ', 'એકત્રીસ', 'બત્રીસ', 'તેત્રીસ', 'ચોત્રીસ', 'પાંત્રીસ', 'છત્રીસ', 'સાડત્રીસ', 'અડત્રીસ', 'ઓગણચાલીસ', 'ચાલીસ', 'એકતાલીસ', 'બેતાલીસ', 'ત્રેતાલીસ', 'ચુંમાલીસ', 'પિસ્તાલીસ', 'છેતાલીસ', 'સુડતાલીસ', 'અડતાલીસ', 'ઓગણપચાસ', 'પચાસ', 'એકાવન', 'બાવન', 'ત્રેપન', 'ચોપન', 'પચપન', 'છપ્પન', 'સત્તાવન', 'અઠ્ઠાવન', 'ઓગણસાઠ', 'સાઠ', 'એકસઠ', 'બાસઠ', 'ત્રેસઠ', 'ચોસઠ', 'પાંસઠ', 'છાસઠ', 'સડસઠ', 'અડસઠ', 'ઓગણસિત્તેર', 'સિત્તેર', 'એકોત્તેર', 'બોત્તેર', 'ત્રિયોત્તેર', 'ચુમોત્તેર', 'પંચોત્તેર', 'છોત્તેર', 'સિત્યોત્તેર', 'અઠોત્તેર', 'ઓગણાસી', 'એંસી', 'એક્યાસી', 'બ્યાસી', 'ત્ર્યાસી', 'ચોર્યાસી', 'પંચાસી', 'છ્યાસી', 'સિત્યાસી', 'અઠ્યાસી', 'નવ્યાસી', 'નેવું', 'એકાણું', 'બાણું', 'ત્રાણું', 'ચોરાણું', 'પંચાણું', 'છાણું', 'સત્તાણું', 'અઠ્ઠાણું', 'નવ્વાણું', 'સો']
+        };
+
+        // Number scripts for different languages
+        const numberScripts = {
+            english: (num) => num.toString(),
+            hindi: (num) => {
+                const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+                return num.toString().split('').map(digit => hindiDigits[parseInt(digit)]).join('');
+            },
+            gujarati: (num) => {
+                const gujaratiDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+                return num.toString().split('').map(digit => gujaratiDigits[parseInt(digit)]).join('');
+            }
+        };
+
+        // Global variables for number display
+        let currentLanguage = 'english';
+        let currentRange = {start: 1, end: 100};
+
+        // Barakhadi data - Complete chart
+        const barakhadiData = [
+            ['क', 'का', 'कि', 'की', 'कु', 'कू', 'के', 'कै', 'को', 'कौ', 'कं', 'कः'],
+            ['ख', 'खा', 'खि', 'खी', 'खु', 'खू', 'खे', 'खै', 'खो', 'खौ', 'खं', 'खः'],
+            ['ग', 'गा', 'गि', 'गी', 'गु', 'गू', 'गे', 'गै', 'गो', 'गौ', 'गं', 'गः'],
+            ['घ', 'घा', 'घि', 'घी', 'घु', 'घू', 'घे', 'घै', 'घो', 'घौ', 'घं', 'घः'],
+            ['ङ', 'ङा', 'ङि', 'ङी', 'ङु', 'ङू', 'ङे', 'ङै', 'ङो', 'ङौ', 'ङं', 'ङः'],
+            ['च', 'चा', 'चि', 'ची', 'चु', 'चू', 'चे', 'चै', 'चो', 'चौ', 'चं', 'चः'],
+            ['छ', 'छा', 'छि', 'छी', 'छु', 'छू', 'छे', 'छै', 'छो', 'छौ', 'छं', 'छः'],
+            ['ज', 'जा', 'जि', 'जी', 'जु', 'जू', 'जे', 'जै', 'जो', 'जौ', 'जं', 'जः'],
+            ['झ', 'झा', 'झि', 'झी', 'झु', 'झू', 'झे', 'झै', 'झो', 'झौ', 'झं', 'झः'],
+            ['ञ', 'ञा', 'ञि', 'ञी', 'ञु', 'ञू', 'ञे', 'ञै', 'ञो', 'ञौ', 'ञं', 'ञः'],
+            ['ट', 'टा', 'टि', 'टी', 'टु', 'टू', 'टे', 'टै', 'टो', 'टौ', 'टं', 'टः'],
+            ['ठ', 'ठा', 'ठि', 'ठी', 'ठु', 'ठू', 'ठे', 'ठै', 'ठो', 'ठौ', 'ठं', 'ठः'],
+            ['ड', 'डा', 'डि', 'डी', 'डु', 'डू', 'डे', 'डै', 'डो', 'डौ', 'डं', 'डः'],
+            ['ढ', 'ढा', 'ढि', 'ढी', 'ढु', 'ढू', 'ढे', 'ढै', 'ढो', 'ढौ', 'ढं', 'ढः'],
+            ['ण', 'णा', 'णि', 'णी', 'णु', 'णू', 'णे', 'णै', 'णो', 'णौ', 'णं', 'णः'],
+            ['त', 'ता', 'ति', 'ती', 'तु', 'तू', 'ते', 'तै', 'तो', 'तौ', 'तं', 'तः'],
+            ['थ', 'था', 'थि', 'थी', 'थु', 'थू', 'थे', 'थै', 'थो', 'थौ', 'थं', 'थः'],
+            ['द', 'दा', 'दि', 'दी', 'दु', 'दू', 'दे', 'दै', 'दो', 'दौ', 'दं', 'दः'],
+            ['ध', 'धा', 'धि', 'धी', 'धु', 'धू', 'धे', 'धै', 'धो', 'धौ', 'धं', 'धः'],
+            ['न', 'ना', 'नि', 'नी', 'नु', 'नू', 'ने', 'नै', 'नो', 'नौ', 'नं', 'नः'],
+            ['प', 'पा', 'पि', 'पी', 'पु', 'पू', 'पे', 'पै', 'पो', 'पौ', 'पं', 'पः'],
+            ['फ', 'फा', 'फि', 'फी', 'फु', 'फू', 'फे', 'फै', 'फो', 'फौ', 'फं', 'फः'],
+            ['ब', 'बा', 'बि', 'बी', 'बु', 'बू', 'बे', 'बै', 'बो', 'बौ', 'बं', 'बः'],
+            ['भ', 'भा', 'भि', 'भी', 'भु', 'भू', 'भे', 'भै', 'भो', 'भौ', 'भं', 'भः'],
+            ['म', 'मा', 'मि', 'मी', 'मु', 'मू', 'मे', 'मै', 'मो', 'मौ', 'मं', 'मः'],
+            ['य', 'या', 'यि', 'यी', 'यु', 'यू', 'ये', 'यै', 'यो', 'यौ', 'यं', 'यः'],
+            ['र', 'रा', 'रि', 'री', 'रु', 'रू', 'रे', 'रै', 'रो', 'रौ', 'रं', 'रः'],
+            ['ल', 'ला', 'लि', 'ली', 'लु', 'लू', 'ले', 'लै', 'लो', 'लौ', 'लं', 'लः'],
+            ['व', 'वा', 'वि', 'वी', 'वु', 'वू', 'वे', 'वै', 'वो', 'वौ', 'वं', 'वः'],
+            ['श', 'शा', 'शि', 'शी', 'शु', 'शू', 'शे', 'शै', 'शो', 'शौ', 'शं', 'शः'],
+            ['ष', 'षा', 'षि', 'षी', 'षु', 'षू', 'षे', 'षै', 'षो', 'षौ', 'षं', 'षः'],
+            ['स', 'सा', 'सि', 'सी', 'सु', 'सू', 'से', 'सै', 'सो', 'सौ', 'सं', 'सः'],
+            ['ह', 'हा', 'हि', 'ही', 'हु', 'हू', 'हे', 'है', 'हो', 'हौ', 'हं', 'हः'],
+            ['ळ', 'ळा', 'ळि', 'ळी', 'ळु', 'ळू', 'ळे', 'ळै', 'ळो', 'ळौ', 'ळं', 'ळः'],
+            ['क्ष', 'क्षा', 'क्षि', 'क्षी', 'क्षु', 'क्षू', 'क्षे', 'क्षै', 'क्षो', 'क्षौ', 'क्षं', 'क्षः'],
+            ['त्र', 'त्रा', 'त्रि', 'त्री', 'त्रु', 'त्रू', 'त्रे', 'त्रै', 'त्रो', 'त्रौ', 'त्रं', 'त्रः'],
+            ['ज्ञ', 'ज्ञा', 'ज्ञि', 'ज्ञी', 'ज्ञु', 'ज्ञू', 'ज्ञे', 'ज्ञै', 'ज्ञो', 'ज्ञौ', 'ज्ञं', 'ज्ञः']
+        ];
+
+
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Initialize section content
+            if (sectionId === 'alphabets') {
+                showAlphabets('english');
+            } else if (sectionId === 'numbers') {
+                showNumbers('english');
+            } else if (sectionId === 'barakhadi') {
+                showBarakhadi();
+            } else if (sectionId === 'multiplication') {
+                showMultiplicationTables();
+            }
+        }
+
+        function showAlphabets(language) {
+            const content = document.getElementById('alphabets-content');
+            const langBtns = document.querySelectorAll('#alphabets .lang-btn');
+            
+            langBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const data = alphabetData[language];
+            let html = '<div class="alphabet-grid">';
+            
+            data.forEach(item => {
+                html += `
+                    <div class="alphabet-card">
+                        <div class="letter">${item.letter}</div>
+                        <div class="emoji">${item.emoji}</div>
+                        <div class="word">${item.word}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        // Function to convert number to words for numbers above 100
+        function numberToWords(num, language) {
+            if (num <= 100) {
+                return numberWords[language][num] || '';
+            }
+            
+            if (language === 'english') {
+                if (num <= 1000) {
+                    const hundreds = Math.floor(num / 100);
+                    const remainder = num % 100;
+                    let result = '';
+                    
+                    if (hundreds > 0) {
+                        result += numberWords[language][hundreds] + ' Hundred';
+                        if (remainder > 0) {
+                            result += ' ' + (numberWords[language][remainder] || '');
+                        }
+                    }
+                    return result;
+                }
+            } else if (language === 'hindi') {
+                // For Hindi, we'll show basic pattern for numbers above 100
+                if (num <= 1000) {
+                    if (num === 1000) return 'हजार';
+                    const hundreds = Math.floor(num / 100);
+                    const remainder = num % 100;
+                    let result = '';
+                    
+                    if (hundreds > 0) {
+                        result += (hundreds === 1 ? 'एक' : numberWords[language][hundreds]) + ' सौ';
+                        if (remainder > 0) {
+                            result += ' ' + (numberWords[language][remainder] || '');
+                        }
+                    }
+                    return result;
+                }
+            } else if (language === 'gujarati') {
+                // For Gujarati, we'll show basic pattern for numbers above 100
+                if (num <= 1000) {
+                    if (num === 1000) return 'હજાર';
+                    const hundreds = Math.floor(num / 100);
+                    const remainder = num % 100;
+                    let result = '';
+                    
+                    if (hundreds > 0) {
+                        result += (hundreds === 1 ? 'એક' : numberWords[language][hundreds]) + ' સો';
+                        if (remainder > 0) {
+                            result += ' ' + (numberWords[language][remainder] || '');
+                        }
+                    }
+                    return result;
+                }
+            }
+            
+            return '';
+        }
+
+        function showNumbers(language) {
+            currentLanguage = language;
+            const langBtns = document.querySelectorAll('#numbers .lang-btn');
+            
+            // Update language tab active state
+            langBtns.forEach((btn, index) => {
+                if (index < 3) { // Only first 3 buttons are language buttons
+                    btn.classList.remove('active');
+                }
+            });
+            event.target.classList.add('active');
+            
+            // Display numbers for current range
+            displayNumberRange();
+        }
+
+        function showNumberRange(start, end) {
+            currentRange = {start, end};
+            
+            // Update range tab active state
+            const rangeBtns = document.querySelectorAll('#numbers .language-tabs:last-child .lang-btn');
+            rangeBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Display numbers for selected range
+            displayNumberRange();
+        }
+
+        function displayNumberRange() {
+            const content = document.getElementById('numbers-content');
+            let html = '<div class="number-grid">';
+            
+            for (let i = currentRange.start; i <= currentRange.end; i++) {
+                const word = numberToWords(i, currentLanguage);
+                const numberInScript = numberScripts[currentLanguage](i);
+                html += `
+                    <div class="number-card">
+                        <div class="letter">${numberInScript}</div>
+                        ${word ? `<div class="word">${word}</div>` : ''}
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showBarakhadi() {
+            const content = document.getElementById('barakhadi-content');
+            let html = '<div class="barakhadi-grid">';
+            
+            barakhadiData.forEach(row => {
+                row.forEach(char => {
+                    html += `<div class="barakhadi-cell">${char}</div>`;
+                });
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function showMultiplicationTables() {
+            const content = document.getElementById('multiplication-content');
+            
+            // Create dropdown menu for table selection
+            let html = `
+                <div class="math-controls" style="margin-bottom: 20px;">
+                    <div class="control-group">
+                        <label>Select Table Range:</label>
+                        <select id="table-range-select" onchange="changeTableRange()">
+                            <option value="1-10" selected>Tables 1-10</option>
+                            <option value="11-20">Tables 11-20</option>
+                            <option value="21-30">Tables 21-30</option>
+                            <option value="31-40">Tables 31-40</option>
+                            <option value="41-50">Tables 41-50</option>
+                            <option value="51-60">Tables 51-60</option>
+                            <option value="61-70">Tables 61-70</option>
+                            <option value="71-80">Tables 71-80</option>
+                            <option value="81-90">Tables 81-90</option>
+                            <option value="91-100">Tables 91-100</option>
+                            <option value="101-200">Tables 101-200</option>
+                            <option value="201-300">Tables 201-300</option>
+                            <option value="301-400">Tables 301-400</option>
+                            <option value="401-500">Tables 401-500</option>
+                            <option value="501-600">Tables 501-600</option>
+                            <option value="601-700">Tables 601-700</option>
+                            <option value="701-800">Tables 701-800</option>
+                            <option value="801-900">Tables 801-900</option>
+                            <option value="901-1000">Tables 901-1000</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="tables-display"></div>
+            `;
+            
+            content.innerHTML = html;
+            
+            // Show initial range (1-10) by default
+            displayTableRange(1, 10);
+        }
+
+        function changeTableRange() {
+            const select = document.getElementById('table-range-select');
+            const range = select.value.split('-');
+            const start = parseInt(range[0]);
+            const end = parseInt(range[1]);
+            
+            // Display tables for selected range
+            displayTableRange(start, end);
+        }
+
+        function displayTableRange(start, end) {
+            const container = document.getElementById('tables-display');
+            let html = '<div class="multiplication-table">';
+            
+            for (let table = start; table <= end; table++) {
+                html += `
+                    <div class="table-card">
+                        <h3>Table of ${table}</h3>
+                `;
+                
+                for (let i = 1; i <= 10; i++) {
+                    html += `<div class="table-row">${table} × ${i} = ${table * i}</div>`;
+                }
+                
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function generateProblems(operation) {
+            const digits = parseInt(document.getElementById(`${operation}-digits`).value);
+            const container = document.getElementById(`${operation}-problems`);
+            
+            let min = Math.pow(10, digits - 1);
+            let max = Math.pow(10, digits) - 1;
+            if (digits === 1) min = 1;
+            
+            let html = '<div class="problems-grid">';
+            
+            for (let i = 0; i < 12; i++) {
+                let num1 = Math.floor(Math.random() * (max - min + 1)) + min;
+                let num2 = Math.floor(Math.random() * (max - min + 1)) + min;
+                let result;
+                let symbol;
+                
+                switch (operation) {
+                    case 'addition':
+                        result = num1 + num2;
+                        symbol = '+';
+                        break;
+                    case 'subtraction':
+                        if (num2 > num1) [num1, num2] = [num2, num1];
+                        result = num1 - num2;
+                        symbol = '-';
+                        break;
+                    case 'division':
+                        result = num1;
+                        num1 = result * num2;
+                        symbol = '÷';
+                        break;
+                }
+                
+                html += `
+                    <div class="problem-card">
+                        ${num1} ${symbol} ${num2} = ${result}
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operation = document.getElementById('operation').value;
+            const resultDiv = document.getElementById('calc-result');
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                alert('Please enter valid numbers!');
+                return;
+            }
+            
+            let result;
+            let symbol;
+            
+            switch (operation) {
+                case '+':
+                    result = num1 + num2;
+                    symbol = '+';
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    symbol = '-';
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    symbol = '×';
+                    break;
+                case '/':
+                    if (num2 === 0) {
+                        alert('Cannot divide by zero!');
+                        return;
+                    }
+                    result = num1 / num2;
+                    symbol = '÷';
+                    break;
+            }
+            
+            resultDiv.innerHTML = `${num1} ${symbol} ${num2} = ${result}`;
+            resultDiv.style.display = 'block';
+        }
+
+        function showMathSection(mathType) {
+            // Hide all math subsections
+            const mathSections = document.querySelectorAll('.math-subsection');
+            mathSections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected math section
+            document.getElementById(`math-${mathType}`).classList.add('active');
+            
+            // Update math nav tabs
+            const mathTabs = document.querySelectorAll('#math .lang-btn');
+            mathTabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showAlphabets('english');
+            displayNumberRange(); // Initialize numbers display
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969468bda6fda2ad',t:'MTc1NDIwOTM2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
